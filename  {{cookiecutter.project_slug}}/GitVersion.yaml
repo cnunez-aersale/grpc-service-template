@@ -1,0 +1,25 @@
+next-version: 1.0.0
+mode: ContinuousDelivery
+tag-prefix: ''
+continuous-delivery-fallback-tag: 'ci'
+assembly-versioning-scheme: MajorMinorPatchTag
+assembly-file-versioning-scheme: MajorMinorPatchTag
+assembly-informational-format: '{FullSemVer}'
+commit-message-incrementing: Enabled
+branches:
+  master:
+    regex: ^main
+    tag: ''
+    increment: Patch    
+    prevent-increment-of-merged-branch-version: false
+    track-merge-target: false
+    tracks-release-branches: false
+    is-release-branch: false
+  feature:
+    regex: ^feature?[/-]
+    tag: useBranchName
+    increment: Inherit
+    prevent-increment-of-merged-branch-version: false
+    track-merge-target: false
+    tracks-release-branches: false
+    is-release-branch: false

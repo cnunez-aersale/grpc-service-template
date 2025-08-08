@@ -1,0 +1,9 @@
+{
+    "pylint.args": [
+        "--rcfile=${workspaceFolder}/.pylintrc"
+    ]
+    ,
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}"
+    ]
+}

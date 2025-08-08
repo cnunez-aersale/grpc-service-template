@@ -1,0 +1,13 @@
+{
+  "service_name": "grpc_service",
+  "project_slug": "myproject",
+  "organization_name": "Microsuave",
+  "feed": "microsuave-feed",
+  "access_token": "<accesstoken>",
+  "author_name": "caupolican",
+  "email": "caupolican@microsuave.com",
+  "version": "0.1.0",
+  "external": false,
+  "service_domain": "microsuave.com",
+  "description": "A short description for the grpc service project."
+}

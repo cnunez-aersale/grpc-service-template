@@ -1,0 +1,32 @@
+# This pipeline uses a reusable template to build and publish a Python package.
+
+variables:
+  ORG_NAME: "{{cookiecutter.organization_name}}"
+  SERVICE_NAME: "{{cookiecutter.service_name}}"
+
+# 1. Define the template repository as a resource
+resources:
+  repositories:
+    - repository: templates # A local alias for the template repository
+      type: git
+      # The name of your Azure DevOps project and repository containing the templates
+      name: "Templates"
+      ref: refs/heads/feature/refactoring # TBD - Pin to the 'refactored branch' branch of the templates
+
+# 2. Extend the Python package template
+extends:
+  template: pipelines/python-package.yml@templates # Path to the template in the repo aliased as 'templates'
+  parameters:
+    # The feed name in Azure Artifacts. The project is inferred from the pipeline's context.
+    # This value is used as the repository name for Twine.
+    # Note: The template expects 'Project/FeedName', but 'FeedName' works if the project is the current one.
+    azureFeed: "{{cookiecutter.feed}}"
+    workingDirectory: "." # Run from the project root where setup.py is located
+
+    # The path to the file in this repository that contains the package's version string.
+    # This file should contain a line like: __version__ = "0.1.0"
+    # The template will automatically update this version.
+    packageVersionPath: "src/$(SERVICE_NAME)/generated/python/__init__.py"
+
+    # (Optional) Specify the Python version if it's different from the template's default.
+    pythonVersion: "3.10"

@@ -1,0 +1,47 @@
+# This pipeline builds and deploys your gRPC service.
+
+# Trigger on main branch changes
+trigger:
+  - main
+
+# 1. Define the template repository as a resource
+resources:
+  repositories:
+    - repository: templates # A local alias for the template repository
+      type: git
+      # The name of your Azure DevOps project and repository containing the templates
+      name: 'Templates'
+      ref: refs/heads/feature/refactoring # TBD - Pin to the 'refactored branch' branch of the templates
+
+variables:
+  - group: "{{cookiecutter.organization_name}}.Shared"
+  - group: "{{cookiecutter.organization_name}}.Dev"
+  
+extends:
+  # Use the generic service pipeline template
+  # The path must be qualified with '@<repository-alias>' to reference the 'Templates' repository.
+  # Based on your other pipeline, the path is likely 'pipelines/service-pipeline.yml'.
+  template: pipelines/service-pipeline.yml@templates
+  parameters:
+    serviceName: "{{cookiecutter.service_name}}-grpc" # Name of your service
+    dockerFile: "Dockerfile" # Path to your service's Dockerfile
+    workingDirectory: '.'
+    chartName: "microservice" # Using the shared microservice chart
+    chartVersion: "1.0.28-refactoring.1" # Version of the Helm chart
+    buildStageName: "build"
+    
+    # Define deployment targets (e.g., dev, staging, prod)
+    deploymentTargets:
+      - name: DeployDev
+        displayName: "Deploy to Development"
+        environment: "Development"
+        dependsOn: [build] # Deploy to
+        azureSubscription: "nonprod-resource-group"
+        azureResourceGroup: "{{cookiecutter.organization_name}}-nonprod"
+        kubernetesCluster: "{{cookiecutter.organization_name}}-aks-nonprod"
+        namespace: "{{cookiecutter.organization_name}}-develop"
+        timeoutInMinutes: 2
+        valueFile: "deployment/values.dev.yml" # Path to the values file for dev environment
+        overrideValues: |-
+          image.env.CONNECTION_STRING=$(ConnectionStrings:{{cookiecutter.service_name}})
+          image.env.DATABASE_NAME=$(DatabaseName)

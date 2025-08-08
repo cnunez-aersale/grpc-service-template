@@ -1,0 +1,10 @@
+# For building and publishing the package (see deployment/publish.sh)
+build
+setuptools
+wheel
+twine
+
+# For running tests
+pytest
+pytest-grpc
+

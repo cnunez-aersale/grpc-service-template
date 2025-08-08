@@ -1,0 +1,15 @@
+# For generating gRPC stubs (see generate.sh) and running the server
+grpcio==1.73.1
+grpcio-tools==1.73.1
+grpcio-health-checking==1.73.1
+
+# For JWT-based authentication
+PyJWT==2.8.0
+python-jose[cryptography]>=3.3.0
+
+pymongo 
+pydantic
+
+# reference to private repository
+# --extra-index-url https://{{cookiecutter.organization_name}}:{{cookiecutter.access_token}}@pkgs.dev.azure.com/{{cookiecutter.organization_name}}/_packaging/{{cookiecutter.feed}}/pypi/simple/
+# {{cookiecutter.organization_name}}-shared==0.1.0

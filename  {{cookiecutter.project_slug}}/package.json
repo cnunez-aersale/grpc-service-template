@@ -1,0 +1,13 @@
+{
+  "name": "lab-protos",
+  "version": "0.1.0",
+  "description": "Protobuf definitions and generated clients for the Lab project.",
+  "scripts": {
+    "generate": "./generate.sh"
+  },
+  "devDependencies": {
+    "google-protobuf": "^3.21.2",
+    "grpc-web": "^1.5.0",
+    "protoc-gen-js": "^3.21.2"
+  }
+}

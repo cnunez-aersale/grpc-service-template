@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "name": "Python: Run Server",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/server.py",
+            "console": "integratedTerminal"
+        }
+    ],
+    // "compounds": [
+    //     {
+    //         "name": "Python: Run Server & Client",
+    //         "configurations": ["Python: Run Server", "Python: Run Client"],
+    //         "stopAll": true
+    //     }
+    // ]
+}

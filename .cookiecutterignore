@@ -1,0 +1,10 @@
+# .cookiecutterignore
+
+# Python byte‐code caches
+
+**/**pycache**/
+**/\*.py[cod]
+
+# pytest cache
+
+.pytest_cache/

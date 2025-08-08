@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package core;
+
+// Empty request for Ping
+message PingRequest {}
+
+// Simple response wrapper
+message PingResponse {
+  string message = 1;
+}
+
+// Service definition: core implementation
+service Core {
+  // Pings the server
+  rpc Ping (PingRequest) returns (PingResponse);
+}

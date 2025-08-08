@@ -1,0 +1,20 @@
+# Exclude VCS, editor, Docker files
+.git
+.gitignore
+Dockerfile*
+.dockerignore
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local env / IDE
+.env
+.vscode/
+.idea/

@@ -1,0 +1,24 @@
+probes:
+  grpc:
+    enabled: true
+    liveness:
+      enabled: true
+
+ingress:
+  enabled: {{cookiecutter.external}}
+  className: "nginx"
+  annotations:
+    # Tells the NGINX ingress controller to use the GRPC protocol
+    nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
+    # Tells cert-manager to issue a certificate using the 'letsencrypt-prod' ClusterIssuer
+    cert-manager.io/cluster-issuer: "letsencrypt"
+  hosts:
+    - host: {{cookiecutter.service_name}}-grpc.{{cookiecutter.service_domain}}
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - hosts:
+        - {{cookiecutter.service_name}}-grpc.{{cookiecutter.service_domain}}
+      # The name of the Kubernetes secret that will store the TLS certificate
+      secretName: {{cookiecutter.service_name}}-grpc.{{cookiecutter.service_domain}}-tls
